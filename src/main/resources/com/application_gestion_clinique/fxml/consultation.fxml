@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.application_gestion_clinique.controller.ConsultationController"
+            prefWidth="1200" prefHeight="750" styleClass="root-pane">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="230" spacing="4">
+            <padding><Insets top="30" bottom="20" left="16" right="16"/></padding>
+            <Label text="Clinique" styleClass="sidebar-logo"/>
+            <Separator/>
+            <Button text="Tableau de bord" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showDashboard"/>
+            <Button text="Patients"         styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showPatients"/>
+            <Button text="Rendez-vous"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showRendezVous"/>
+            <Button text="Consultations"    styleClass="sidebar-btn, active" maxWidth="Infinity"/>
+            <Button text="Facturation"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showFactures"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Déconnexion" styleClass="sidebar-btn-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20" styleClass="main-content">
+            <padding><Insets top="30" bottom="30" left="30" right="30"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <Label text="Gestion des Consultations" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nouvelle Consultation" styleClass="btn-primary" onAction="#handleAjouter"/>
+            </HBox>
+
+            <TableView fx:id="consultTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="dateCol"      text="Date"          prefWidth="160"/>
+                    <TableColumn fx:id="patientCol"   text="Patient"       prefWidth="180"/>
+                    <TableColumn fx:id="medecinCol"   text="Médecin"       prefWidth="180"/>
+                    <TableColumn fx:id="diagnosticCol" text="Diagnostic"   prefWidth="250"/>
+                    <TableColumn fx:id="actionsCol"   text="Actions"       prefWidth="180"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+</BorderPane>

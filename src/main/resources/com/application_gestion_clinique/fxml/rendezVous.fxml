@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.application_gestion_clinique.controller.RendezVousController"
+            prefWidth="1200" prefHeight="750" styleClass="root-pane">
+
+    <left>
+        <VBox styleClass="sidebar" prefWidth="230" spacing="4">
+            <padding><Insets top="30" bottom="20" left="16" right="16"/></padding>
+            <Label text="Clinique" styleClass="sidebar-logo"/>
+            <Separator/>
+            <Button text="Tableau de bord" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showDashboard"/>
+            <Button text="Patients"         styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showPatients"/>
+            <Button text="Rendez-vous"      styleClass="sidebar-btn, active" maxWidth="Infinity"/>
+            <Button text="Consultations"    styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showConsultations"/>
+            <Button text="Facturation"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showFactures"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Déconnexion" styleClass="sidebar-btn-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20" styleClass="main-content">
+            <padding><Insets top="30" bottom="30" left="30" right="30"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <Label text="Gestion des Rendez-vous" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nouveau RDV" styleClass="btn-primary" onAction="#handleAjouter"/>
+            </HBox>
+
+            <TableView fx:id="rdvTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="dateCol"    text="Date &amp; Heure"  prefWidth="160"/>
+                    <TableColumn fx:id="patientCol" text="Patient"           prefWidth="180"/>
+                    <TableColumn fx:id="medecinCol" text="Médecin"           prefWidth="180"/>
+                    <TableColumn fx:id="motifCol"   text="Motif"             prefWidth="200"/>
+                    <TableColumn fx:id="statutCol"  text="Statut"            prefWidth="120"/>
+                    <TableColumn fx:id="actionsCol" text="Actions"           prefWidth="200"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+</BorderPane>

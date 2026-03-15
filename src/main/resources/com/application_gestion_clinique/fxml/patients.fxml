@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.application_gestion_clinique.controller.PatientController"
+            prefWidth="1200" prefHeight="750" styleClass="root-pane">
+
+    <!-- SIDEBAR identique -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="230" spacing="4">
+            <padding><Insets top="30" bottom="20" left="16" right="16"/></padding>
+            <Label text="Clinique" styleClass="sidebar-logo"/>
+            <Separator/>
+            <Button text="Tableau de bord" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showDashboard"/>
+            <Button text="Patients"         styleClass="sidebar-btn, active" maxWidth="Infinity"/>
+            <Button text="Rendez-vous"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showRendezVous"/>
+            <Button text="Consultations"    styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showConsultations"/>
+            <Button text="Facturation"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#showFactures"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Déconnexion" styleClass="sidebar-btn-logout" maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20" styleClass="main-content">
+            <padding><Insets top="30" bottom="30" left="30" right="30"/></padding>
+
+            <!-- Entête -->
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <Label text="👥 Gestion des Patients" styleClass="page-title" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Rechercher un patient..."
+                           styleClass="text-field-custom" prefWidth="260"
+                           onKeyReleased="#handleSearch"/>
+                <Button text="+ Nouveau Patient" styleClass="btn-primary" onAction="#handleAjouter"/>
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="patientsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol"       text="ID"          prefWidth="60"/>
+                    <TableColumn fx:id="nomCol"      text="Nom"         prefWidth="150"/>
+                    <TableColumn fx:id="prenomCol"   text="Prénom"      prefWidth="150"/>
+                    <TableColumn fx:id="ageCol"      text="Âge"         prefWidth="60"/>
+                    <TableColumn fx:id="sexeCol"     text="Sexe"        prefWidth="70"/>
+                    <TableColumn fx:id="telCol"      text="Téléphone"   prefWidth="130"/>
+                    <TableColumn fx:id="sangCol"     text="Groupe sg."  prefWidth="100"/>
+                    <TableColumn fx:id="actionsCol"  text="Actions"     prefWidth="180"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.application_gestion_clinique.controller.DashboardController"
+            prefWidth="1200" prefHeight="750"
+            styleClass="root-pane">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="230" spacing="4">
+            <padding><Insets top="30" bottom="20" left="16" right="16"/></padding>
+
+            <Label text="Clinique" styleClass="sidebar-logo"/>
+            <Label fx:id="userLabel" text="" styleClass="sidebar-user"/>
+            <Separator style="-fx-padding: 10 0 10 0;"/>
+
+            <Button text="Tableau de bord" styleClass="sidebar-btn, active"
+                    maxWidth="Infinity" onAction="#showDashboard"/>
+            <Button text="Patients"         styleClass="sidebar-btn"
+                    maxWidth="Infinity" onAction="#showPatients"/>
+            <Button text="Rendez-vous"      styleClass="sidebar-btn"
+                    maxWidth="Infinity" onAction="#showRendezVous"/>
+            <Button text="Consultations"    styleClass="sidebar-btn"
+                    maxWidth="Infinity" onAction="#showConsultations"/>
+            <Button text="Facturation"      styleClass="sidebar-btn"
+                    maxWidth="Infinity" onAction="#showFactures"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Déconnexion" styleClass="sidebar-btn-logout"
+                    maxWidth="Infinity" onAction="#handleLogout"/>
+        </VBox>
+    </left>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <VBox spacing="24" styleClass="main-content">
+            <padding><Insets top="30" bottom="30" left="30" right="30"/></padding>
+
+            <Label text="Tableau de bord" styleClass="page-title"/>
+
+            <!-- Cartes statistiques -->
+            <HBox spacing="20">
+                <VBox styleClass="stat-card" prefWidth="200">
+                    <Label text="👥" style="-fx-font-size:28px;"/>
+                    <Label fx:id="nbPatientsLabel" text="0" styleClass="stat-number"/>
+                    <Label text="Patients" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-card" prefWidth="200">
+                    <Label text="" style="-fx-font-size:28px;"/>
+                    <Label fx:id="nbRdvLabel" text="0" styleClass="stat-number"/>
+                    <Label text="RDV aujourd'hui" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-card" prefWidth="200">
+                    <Label text="🩺" style="-fx-font-size:28px;"/>
+                    <Label fx:id="nbConsultLabel" text="0" styleClass="stat-number"/>
+                    <Label text="Consultations" styleClass="stat-label"/>
+                </VBox>
+                <VBox styleClass="stat-card" prefWidth="200">
+                    <Label text="" style="-fx-font-size:28px;"/>
+                    <Label fx:id="nbFacturesLabel" text="0" styleClass="stat-number"/>
+                    <Label text="Factures impayées" styleClass="stat-label"/>
+                </VBox>
+            </HBox>
+
+            <!-- RDV du jour -->
+            <VBox styleClass="card" spacing="12">
+                <Label text="Rendez-vous du jour" styleClass="card-title"/>
+                <TableView fx:id="rdvTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="rdvHeureCol"   text="Heure"    prefWidth="100"/>
+                        <TableColumn fx:id="rdvPatientCol" text="Patient"  prefWidth="200"/>
+                        <TableColumn fx:id="rdvMedecinCol" text="Médecin"  prefWidth="200"/>
+                        <TableColumn fx:id="rdvMotifCol"   text="Motif"    prefWidth="200"/>
+                        <TableColumn fx:id="rdvStatutCol"  text="Statut"   prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
